@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Pucchu Ji ✨ | 8th Dec, 2026</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <!-- GSAP Animation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <style>
+    body {
+      background: radial-gradient(circle at top, #1f1035 0%, #090712 65%, #050409 100%);
+      overflow-x: hidden;
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      z-index: 0;
+      filter: drop-shadow(0 0 10px rgba(244, 114, 182, 0.75));
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-rose-50 flex flex-col items-center justify-center p-6 relative">
+
+  <!-- Paste your .mp3 file path or direct URL inside src="" below -->
+  <audio id="lofiAudio" loop preload="auto">
+    <source src="Background.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 max-w-2xl w-full glass-card rounded-3xl p-8 md:p-12 text-center">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-500/15 border border-pink-400/30 text-pink-300 text-sm mb-6 hero-stagger">
+      <i class="fa-solid fa-wand-magic-sparkles"></i>
+      <span>8th Dec, 2026 • A Special Day For You</span>
+    </div>
+
+    <h1 class="text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-r from-pink-300 via-rose-400 to-amber-200 bg-clip-text text-transparent mb-4 hero-stagger">
+      Happy Birthday, Pucchu Ji!
+    </h1>
+
+    <p id="messageBox" class="text-rose-100/85 text-lg md:text-xl leading-relaxed min-h-[5.5rem] mb-8 hero-stagger">
+      Every moment feels a little brighter when you are around, Pucchu Ji. Here is to another year of laughter, warmth, and unforgettable memories.
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-4 hero-stagger">
+      <button
+        id="nextWishBtn"
+        type="button"
+        class="px-6 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-400 hover:to-rose-500 text-white font-semibold shadow-lg shadow-pink-600/30 transition flex items-center gap-2 cursor-pointer"
+      >
+        <i class="fa-solid fa-heart"></i>
+        <span>Next Birthday Note</span>
+      </button>
+
+      <button
+        id="musicToggleBtn"
+        type="button"
+        class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-rose-100 font-medium transition flex items-center gap-2 cursor-pointer"
+      >
+        <i id="musicIcon" class="fa-solid fa-music"></i>
+        <span id="musicLabel">Play Lo-Fi</span>
+      </button>
+    </div>
+  </main>
+
+  <script>
+    const wishes = [
+      "Every moment feels a little brighter when you are around, Pucchu Ji. Here is to another year of laughter, warmth, and unforgettable memories.",
+      "May 8th Dec, 2026 mark the start of a year filled with calm mornings, exciting adventures, and every single thing your heart hopes for, Pucchu Ji.",
+      "Thank you for your kindness, your energy, and the way you make ordinary days feel worth celebrating. Wishing you the happiest birthday!"
+    ];
+
+    let wishIndex = 0;
+    const messageBox = document.getElementById("messageBox");
+    const nextWishBtn = document.getElementById("nextWishBtn");
+    const musicToggleBtn = document.getElementById("musicToggleBtn");
+    const musicIcon = document.getElementById("musicIcon");
+    const musicLabel = document.getElementById("musicLabel");
+    const lofiAudio = document.getElementById("lofiAudio");
+
+    // Entrance animations via GSAP
+    if (typeof gsap !== "undefined") {
+      gsap.from(".hero-stagger", {
+        y: 24,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.14,
+        ease: "power3.out"
+      });
+    }
+
+    // Cycle birthday messages with smooth fade
+    nextWishBtn.addEventListener("click", () => {
+      wishIndex = (wishIndex + 1) % wishes.length;
+      if (typeof gsap !== "undefined") {
+        gsap.to(messageBox, {
+          opacity: 0,
+          y: -8,
+          duration: 0.25,
+          onComplete: () => {
+            messageBox.textContent = wishes[wishIndex];
+            gsap.to(messageBox, { opacity: 1, y: 0, duration: 0.35 });
+          }
+        });
+      } else {
+        messageBox.textContent = wishes[wishIndex];
+      }
+    });
+
+    // Lo-fi audio toggle
+    let isPlaying = false;
+    musicToggleBtn.addEventListener("click", () => {
+      const sourceUrl = lofiAudio.querySelector("source")?.getAttribute("src")?.trim();
+      if (!sourceUrl) {
+        musicLabel.textContent = "Add Audio URL First";
+        return;
+      }
+      if (!isPlaying) {
+        lofiAudio.play().then(() => {
+          isPlaying = true;
+          musicIcon.className = "fa-solid fa-pause";
+          musicLabel.textContent = "Pause Lo-Fi";
+        }).catch(() => {
+          musicLabel.textContent = "Playback Blocked";
+        });
+      } else {
+        lofiAudio.pause();
+        isPlaying = false;
+        musicIcon.className = "fa-solid fa-music";
+        musicLabel.textContent = "Play Lo-Fi";
+      }
+    });
+
+    // Spawn floating glowing hearts
+    function spawnHeart() {
+      if (typeof gsap === "undefined") return;
+      const heart = document.createElement("i");
+      heart.className = "fa-solid fa-heart floating-heart text-pink-400";
+      const size = Math.random() * 18 + 14;
+      const startX = Math.random() * window.innerWidth;
+      const driftX = (Math.random() - 0.5) * 140;
+
+      heart.style.fontSize = `${size}px`;
+      heart.style.left = `${startX}px`;
+      heart.style.opacity = (Math.random() * 0.45 + 0.35).toFixed(2);
+
+      document.body.appendChild(heart);
+
+      gsap.to(heart, {
+        y: -(window.innerHeight + 100),
+        x: driftX,
+        rotation: (Math.random() - 0.5) * 40,
+        duration: Math.random() * 4 + 5,
+        ease: "sine.inOut",
+        onComplete: () => heart.remove()
+      });
+    }
+
+    setInterval(spawnHeart, 550);
+    for (let i = 0; i < 8; i++) setTimeout(spawnHeart, i * 180);
+  </script>
+</body>
+</html>
